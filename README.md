@@ -1,11 +1,30 @@
-<div align="center">
+# Harbor & Hearth — Restaurant Website Homepage (Day 1 Starter)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## Project Name
+Harbor & Hearth — Restaurant Website Starter Project
 
-  <h1>Built with AI Studio</h2>
+## Project Objective
+Build a clean, well-organized Day 1 HTML5 homepage skeleton for a neighborhood restaurant. The assignment focuses on professional folder organization, valid semantic HTML5 markup, accessible navigation, basic CSS styling, and minimal JavaScript without relying on any frontend frameworks.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Technologies Used
+- HTML5 (semantic structure and accessible navigation)
+- CSS3 (basic typography, spacing, layout, and responsive media queries)
+- JavaScript (minimal DOM script for copyright year and active navigation state)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Folder Structure
+```text
+restaurant-website/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+├── assets/
+│   └── images/
+└── README.md
+```
 
-</div>
+## How to Open the Project
+1. Download or locate the `restaurant-website/` folder.
+2. Double-click `index.html` to open it directly in any modern web browser (Chrome, Firefox, Edge, or Safari).
+3. Alternatively, open the folder in VS Code and run it with the **Live Server** extension.

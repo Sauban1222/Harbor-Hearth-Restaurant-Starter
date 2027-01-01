@@ -1,0 +1,6 @@
+{
+  "name": "Harbor & Hearth — Restaurant Starter",
+  "description": "A clean Day 1 semantic HTML5, CSS3, and minimal JavaScript starter homepage for a neighborhood restaurant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
