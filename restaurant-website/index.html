@@ -3,131 +3,763 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Harbor &amp; Hearth — Neighborhood Restaurant Homepage</title>
-  <meta name="description" content="Harbor &amp; Hearth is a neighborhood restaurant offering simple, seasonal cooking. Explore our story, sample menu items, and contact details.">
-  <meta property="og:title" content="Harbor &amp; Hearth — Neighborhood Restaurant Homepage">
-  <meta property="og:description" content="Harbor &amp; Hearth is a neighborhood restaurant offering simple, seasonal cooking. Explore our story, sample menu items, and contact details.">
+  <title>Harbor &amp; Hearth — Coastal Restaurant &amp; Reservations</title>
+  <meta name="description" content="Harbor &amp; Hearth is a coastal neighborhood restaurant in Portland, Maine serving seasonal open-hearth cooking. Browse our menu in PKR and reserve a table.">
+  <meta property="og:title" content="Harbor &amp; Hearth — Coastal Restaurant &amp; Reservations">
+  <meta property="og:description" content="Seasonal open-hearth cooking in Portland's harbor district. Browse our evening menu and reserve a table.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-dining-room.jpg">
+  <meta name="theme-color" content="#11241E">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#home" class="brand">Harbor &amp; Hearth</a>
+      <a href="#home" class="brand">
+        <img src="assets/images/logo-mark.svg" alt="" width="34" height="26" class="brand-mark">
+        <span class="brand-text">
+          <span class="brand-name">Harbor &amp; Hearth</span>
+          <span class="brand-sub">Coastal Kitchen</span>
+        </span>
+      </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a href="#home" aria-current="page">Home</a></li>
-          <li><a href="#about">About</a></li>
           <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reservations">Reservations</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
+        <a href="#reservations" class="btn btn-outline-light nav-cta">Book a Table &rarr;</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
     <section id="home" class="hero" aria-labelledby="hero-heading">
-      <div class="container">
-        <h1 id="hero-heading">Seasonal cooking, served simply</h1>
-        <p class="hero-text">
-          Welcome to Harbor &amp; Hearth, a neighborhood restaurant focused on
-          honest ingredients, unhurried hospitality, and comforting dishes made
-          fresh each day.
-        </p>
+      <div class="hero-backdrop" aria-hidden="true">
+        <!-- Decorative hero backdrop (hero-dining-room.jpg) -->
+        <img
+          src="assets/images/hero-dining-room.jpg"
+          alt=""
+          width="1376"
+          height="768"
+          fetchpriority="high"
+          decoding="async"
+          class="hero-bg-img"
+        >
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <p class="hero-eyebrow">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              Wood-Fired Coastal Kitchen &middot; Portland
+            </p>
+            <h1 id="hero-heading">
+              Where every meal feels like <span class="hero-accent">home</span>
+            </h1>
+            <p class="hero-text">
+              Wood-fired sourdough, day-boat seafood, and Maine harvests served
+              with unhurried warmth inside our harbor-side dining room.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-accent">Explore Menu &rarr;</a>
+              <a href="#reservations" class="btn btn-outline-light">Reserve a Table</a>
+            </div>
+          </div>
+
+          <p class="hero-aside" aria-hidden="true">
+            <span>Local</span>
+            <span>Fire</span>
+            <span>Season</span>
+            <span>Table</span>
+          </p>
+        </div>
       </div>
     </section>
 
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container narrow">
-        <h2 id="about-heading">About Us</h2>
-        <p>
-          Founded as a welcoming table for the local community, Harbor &amp; Hearth
-          pairs classic kitchen techniques with produce from nearby growers. This
-          paragraph serves as placeholder copy for the restaurant story to be
-          expanded in a future update.
-        </p>
-        <p>
-          Whether you are stopping by for a quiet weekday dinner or gathering
-          with friends over the weekend, our dining room is designed to feel calm,
-          comfortable, and approachable.
-        </p>
+    <section class="quick-book-section" aria-label="Quick table finder">
+      <div class="container">
+        <form id="quick-book-form" class="quick-book-bar" novalidate>
+          <div class="quick-book-field">
+            <label for="quick-date">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Date
+            </label>
+            <input id="quick-date" name="quickDate" type="date" required aria-describedby="quick-book-error">
+          </div>
+          <div class="quick-book-field">
+            <label for="quick-time">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+              Time
+            </label>
+            <select id="quick-time" name="quickTime" required>
+              <option value="17:30">5:30 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="18:30">6:30 PM</option>
+              <option value="19:00" selected>7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+            </select>
+          </div>
+          <div class="quick-book-field">
+            <label for="quick-guests">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              Guests
+            </label>
+            <select id="quick-guests" name="quickGuests" required>
+              <option value="1">1 guest</option>
+              <option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6">6 guests</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-accent quick-book-btn">Find a Table &rarr;</button>
+          <p id="quick-book-error" class="quick-book-error" role="alert"></p>
+        </form>
       </div>
     </section>
 
-    <section id="menu" class="section section-alt" aria-labelledby="menu-heading">
+    <section class="pillars-section" aria-label="Kitchen craft and standards">
       <div class="container">
-        <h2 id="menu-heading">Menu</h2>
-        <p class="section-intro">
-          A small preview of three placeholder dishes from our seasonal kitchen.
-        </p>
+        <div class="pillars-header">
+          <p class="section-eyebrow">Why Dine With Us</p>
+          <h2 class="pillars-heading">The difference is in the fire</h2>
+        </div>
 
-        <div class="menu-list">
-          <article class="menu-item">
-            <h3>Grilled Sourdough &amp; Cultured Butter</h3>
-            <p>
-              Thick-cut country loaf toasted over an open flame and finished with
-              flaky sea salt and whipped cultured butter.
+        <dl class="pillars-grid">
+          <div class="pillar-tile">
+            <dt class="pillar-value">2014</dt>
+            <dd class="pillar-label">Established in Portland&rsquo;s historic harbor district</dd>
+          </div>
+          <div class="pillar-tile">
+            <dt class="pillar-value">100%</dt>
+            <dd class="pillar-label">Seasonal regional harvests &amp; line-caught fish</dd>
+          </div>
+          <div class="pillar-tile">
+            <dt class="pillar-value">Oak Fire</dt>
+            <dd class="pillar-label">Breads &amp; mains finished over live hearth embers</dd>
+          </div>
+          <div class="pillar-tile">
+            <dt class="pillar-value">36 Seats</dt>
+            <dd class="pillar-label">Intimate dining room, window tables &amp; patio</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="menu" class="section" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="menu-header">
+          <div>
+            <p class="section-eyebrow">Signature Dishes</p>
+            <h2 id="menu-heading">Evening Menu</h2>
+            <p class="section-intro">
+              Seasonal plates crafted fresh each evening. Select a course below.
             </p>
-            <p class="menu-price">$8.00</p>
+          </div>
+        </div>
+
+        <div class="menu-tabs" role="group" aria-label="Filter menu by course">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+            All <span class="tab-count">9</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="starters" aria-pressed="false">
+            Starters <span class="tab-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="mains" aria-pressed="false">
+            Mains <span class="tab-count">4</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="desserts" aria-pressed="false">
+            Desserts <span class="tab-count">2</span>
+          </button>
+        </div>
+
+        <p id="menu-status" class="menu-status" aria-live="polite">Showing all 9 dishes</p>
+
+        <section class="menu-subsection" aria-labelledby="featured-heading">
+          <h3 id="featured-heading" class="subsection-heading">From the Hearth</h3>
+
+          <div class="editorial-menu-grid" id="editorial-menu-grid" data-visible-count="3">
+            <article class="menu-card" data-category="starters">
+              <div class="menu-card-media">
+                <img
+                  src="assets/images/menu-sourdough.jpg"
+                  alt="Charred slices of grilled country sourdough bread beside whipped cultured butter and black pepper."
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                >
+                <div class="menu-card-scrim" aria-hidden="true"></div>
+                <span class="menu-card-index" aria-hidden="true">01</span>
+                <div class="menu-card-overlay">
+                  <p class="menu-card-kicker">Starters &middot; Vegetarian</p>
+                  <h4>Grilled Sourdough &amp; Cultured Butter</h4>
+                </div>
+              </div>
+              <div class="menu-card-body">
+                <p class="menu-desc">
+                  Thick-cut country loaf toasted over oak flames with flaky sea
+                  salt, cracked pepper, and whipped cultured butter.
+                </p>
+                <p class="menu-card-footer">
+                  <span class="menu-card-note">Served warm</span>
+                  <span class="menu-price">PKR 950</span>
+                </p>
+              </div>
+            </article>
+
+            <article class="menu-card" data-category="mains">
+              <div class="menu-card-media">
+                <img
+                  src="assets/images/menu-vegetable-tart.jpg"
+                  alt="Rustic savory vegetable tart filled with herbed ricotta and colorful roasted heirloom carrots with fresh thyme."
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                >
+                <div class="menu-card-scrim" aria-hidden="true"></div>
+                <span class="menu-card-index" aria-hidden="true">02</span>
+                <div class="menu-card-overlay">
+                  <p class="menu-card-kicker">Mains &middot; Vegetarian</p>
+                  <h4>Roasted Autumn Vegetable Tart</h4>
+                </div>
+              </div>
+              <div class="menu-card-body">
+                <p class="menu-desc">
+                  Crisp whole-grain pastry layered with herbed ricotta, roasted
+                  heirloom carrots and shallots, and fresh thyme oil.
+                </p>
+                <p class="menu-card-footer">
+                  <span class="menu-card-note">House favorite</span>
+                  <span class="menu-price">PKR 2,400</span>
+                </p>
+              </div>
+            </article>
+
+            <article class="menu-card menu-card-wide" data-category="mains">
+              <div class="menu-card-media">
+                <img
+                  src="assets/images/menu-sea-bass.jpg"
+                  alt="Crispy pan-seared sea bass fillet plated over roasted fingerling potatoes, charred broccolini, lemon, and caper butter sauce."
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                >
+                <div class="menu-card-scrim" aria-hidden="true"></div>
+                <span class="menu-card-index" aria-hidden="true">03</span>
+                <div class="menu-card-overlay">
+                  <p class="menu-card-kicker">Mains &middot; Gluten-Free</p>
+                  <h4>Pan-Seared Sea Bass</h4>
+                </div>
+              </div>
+              <div class="menu-card-body">
+                <p class="menu-desc">
+                  Line-caught fillet served over warm fingerling potatoes, charred
+                  broccolini, and a bright lemon-caper butter sauce.
+                </p>
+                <p class="menu-card-footer">
+                  <span class="menu-card-note">Daily coastal catch</span>
+                  <span class="menu-price">PKR 3,850</span>
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="menu-subsection" aria-labelledby="courses-heading">
+          <h3 id="courses-heading" class="subsection-heading">More Evening Plates</h3>
+
+          <div class="menu-rows">
+            <article class="menu-row" data-category="starters">
+              <div class="menu-leader-row">
+                <span class="row-num" aria-hidden="true">04</span>
+                <h4>Charred Little Gem Salad</h4>
+                <span class="menu-leader-line" aria-hidden="true"></span>
+                <span class="menu-price">PKR 1,350</span>
+              </div>
+              <p class="menu-desc">
+                Shaved fennel, toasted hazelnuts, green apple, and buttermilk herb dressing.
+              </p>
+              <p class="menu-meta">Starters &middot; Vegetarian &middot; Gluten-Free</p>
+            </article>
+
+            <article class="menu-row" data-category="starters">
+              <div class="menu-leader-row">
+                <span class="row-num" aria-hidden="true">05</span>
+                <h4>Wood-Roasted Mussels</h4>
+                <span class="menu-leader-line" aria-hidden="true"></span>
+                <span class="menu-price">PKR 2,150</span>
+              </div>
+              <p class="menu-desc">
+                Casco Bay mussels steamed with dry cider, garlic, charred leek, and parsley.
+              </p>
+              <p class="menu-meta">Starters &middot; Gluten-Free</p>
+            </article>
+
+            <article class="menu-row" data-category="mains">
+              <div class="menu-leader-row">
+                <span class="row-num" aria-hidden="true">06</span>
+                <h4>Herb-Roasted Half Chicken</h4>
+                <span class="menu-leader-line" aria-hidden="true"></span>
+                <span class="menu-price">PKR 3,200</span>
+              </div>
+              <p class="menu-desc">
+                Pasture-raised chicken over soft polenta with braised greens and pan jus.
+              </p>
+              <p class="menu-meta">Mains &middot; Gluten-Free</p>
+            </article>
+
+            <article class="menu-row" data-category="mains">
+              <div class="menu-leader-row">
+                <span class="row-num" aria-hidden="true">07</span>
+                <h4>Red Wine Braised Short Rib</h4>
+                <span class="menu-leader-line" aria-hidden="true"></span>
+                <span class="menu-price">PKR 4,450</span>
+              </div>
+              <p class="menu-desc">
+                Slow-braised beef served with parsnip pur&eacute;e, crispy shallots, and rosemary.
+              </p>
+              <p class="menu-meta">Mains</p>
+            </article>
+
+            <article class="menu-row" data-category="desserts">
+              <div class="menu-leader-row">
+                <span class="row-num" aria-hidden="true">08</span>
+                <h4>Warm Apple Galette</h4>
+                <span class="menu-leader-line" aria-hidden="true"></span>
+                <span class="menu-price">PKR 1,250</span>
+              </div>
+              <p class="menu-desc">
+                Spiced orchard apples baked in flaky pastry and topped with vanilla cr&egrave;me fra&icirc;che.
+              </p>
+              <p class="menu-meta">Desserts &middot; Vegetarian</p>
+            </article>
+
+            <article class="menu-row" data-category="desserts">
+              <div class="menu-leader-row">
+                <span class="row-num" aria-hidden="true">09</span>
+                <h4>Dark Chocolate Pot de Cr&egrave;me</h4>
+                <span class="menu-leader-line" aria-hidden="true"></span>
+                <span class="menu-price">PKR 1,150</span>
+              </div>
+              <p class="menu-desc">
+                Silky bittersweet custard finished with sea salt and lightly whipped cream.
+              </p>
+              <p class="menu-meta">Desserts &middot; Vegetarian &middot; Gluten-Free</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt" aria-labelledby="about-heading">
+      <div class="container story-grid">
+        <figure class="story-photo-frame">
+          <img
+            src="assets/images/about-table.jpg"
+            alt="A warmly lit wooden dining table set with a speckled stoneware bowl, folded linen napkin, water carafe, and fresh rosemary glass."
+            width="1200"
+            height="740"
+            loading="lazy"
+          >
+          <figcaption class="story-plaque">
+            <span class="plaque-year">2014</span>
+            <span class="plaque-label">Est. Harbor District</span>
+          </figcaption>
+        </figure>
+
+        <div class="story-content">
+          <svg class="botanical-flourish" viewBox="0 0 180 220" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M160 220C148 162 118 110 68 62"/>
+            <path d="M126 144c-18-2-36 4-48 18 18 4 38-2 48-18Z"/>
+            <path d="M138 168c16-12 28-28 32-48-16 8-28 26-32 48Z"/>
+            <path d="M104 108c-18-4-36 0-50 12 16 6 36 2 50-12Z"/>
+            <path d="M116 124c16-12 26-30 28-48-16 10-26 28-28 48Z"/>
+            <path d="M84 78c-16-6-32-6-46 2 14 8 32 8 46-2Z"/>
+            <path d="M68 62c-10-16-24-28-40-34 6 16 20 30 40 34Z"/>
+          </svg>
+
+          <p class="section-eyebrow">Our Story</p>
+          <h2 id="about-heading">A table built on fire and season</h2>
+          <p class="story-lead">
+            Harbor &amp; Hearth began as a single wood-fired hearth two blocks
+            from the waterfront. Today that same fire anchors our evening menu—never
+            rushed, never overcomplicated.
+          </p>
+          <p class="story-body">
+            We partner with growers and day-boat fishers we know by name, adjust
+            plates as the Maine weather turns, and pour dry coastal ciders and
+            honest wines alongside every meal.
+          </p>
+
+          <figure class="chef-quote">
+            <blockquote>
+              &ldquo;Cooking over live oak embers keeps us honest&mdash;the flame
+              never forgives shortcuts.&rdquo;
+            </blockquote>
+            <figcaption>&mdash; Claire Bennett, Head Chef &amp; Founder</figcaption>
+          </figure>
+
+          <a href="#reservations" class="btn btn-primary">Reserve a Table &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservations" class="section" aria-labelledby="reservations-heading">
+      <div class="container booking-grid">
+        <div class="booking-info-card">
+          <img
+            src="assets/images/hero-dining-room.jpg"
+            alt=""
+            width="1376"
+            height="768"
+            class="booking-card-bg"
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="booking-card-scrim" aria-hidden="true"></div>
+          <div class="booking-card-content">
+            <p class="hero-eyebrow">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              Make a Reservation
+            </p>
+            <h2 id="reservations-heading">Your table awaits</h2>
+            <p class="booking-info-copy">
+              Request dinner up to 30 days in advance. For parties of seven or more,
+              please call our dining room directly.
+            </p>
+
+            <dl class="booking-policies">
+              <div class="policy-item">
+                <dt>Dinner Service</dt>
+                <dd>Tuesday &ndash; Sunday, 5:00 PM &ndash; 10:00 PM (last seating 9:00 PM)</dd>
+              </div>
+              <div class="policy-item">
+                <dt>Direct Line</dt>
+                <dd><a href="tel:+12075550148">(207) 555-0148</a></dd>
+              </div>
+              <div class="policy-item">
+                <dt>Grace Period</dt>
+                <dd>Tables are held for 15 minutes past your requested time.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="booking-panel">
+          <form id="booking-form" class="booking-form" novalidate aria-describedby="booking-form-note">
+            <fieldset class="form-fieldset">
+              <legend class="fieldset-legend">Reservation Details</legend>
+              <p id="booking-form-note" class="form-hint">Fields marked with an asterisk (*) are required. Requests preview locally in your browser.</p>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="guest-name">Full name <span aria-hidden="true">*</span></label>
+                  <input
+                    id="guest-name"
+                    name="guestName"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    placeholder="Jordan Patel"
+                    aria-describedby="guest-name-error"
+                  >
+                  <p class="field-error" id="guest-name-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="guest-phone">Phone number <span aria-hidden="true">*</span></label>
+                  <input
+                    id="guest-phone"
+                    name="guestPhone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                    placeholder="(207) 555-0192"
+                    aria-describedby="guest-phone-error"
+                  >
+                  <p class="field-error" id="guest-phone-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-email">Email address <span aria-hidden="true">*</span></label>
+                <input
+                  id="guest-email"
+                  name="guestEmail"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  placeholder="jordan@example.com"
+                  aria-describedby="guest-email-error"
+                >
+                <p class="field-error" id="guest-email-error" role="alert"></p>
+              </div>
+
+              <div class="form-row form-row-three">
+                <div class="form-field">
+                  <label for="booking-date">Date <span aria-hidden="true">*</span></label>
+                  <input
+                    id="booking-date"
+                    name="bookingDate"
+                    type="date"
+                    required
+                    aria-describedby="booking-date-error"
+                  >
+                  <p class="field-error" id="booking-date-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="booking-time">Time <span aria-hidden="true">*</span></label>
+                  <select id="booking-time" name="bookingTime" required aria-describedby="booking-time-error">
+                    <option value="">Select time</option>
+                    <option value="17:00">5:00 PM</option>
+                    <option value="17:30">5:30 PM</option>
+                    <option value="18:00">6:00 PM</option>
+                    <option value="18:30">6:30 PM</option>
+                    <option value="19:00">7:00 PM</option>
+                    <option value="19:30">7:30 PM</option>
+                    <option value="20:00">8:00 PM</option>
+                    <option value="20:30">8:30 PM</option>
+                    <option value="21:00">9:00 PM</option>
+                  </select>
+                  <p class="field-error" id="booking-time-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="party-size">Guests <span aria-hidden="true">*</span></label>
+                  <select id="party-size" name="partySize" required aria-describedby="party-size-error">
+                    <option value="">Select size</option>
+                    <option value="1">1 guest</option>
+                    <option value="2" selected>2 guests</option>
+                    <option value="3">3 guests</option>
+                    <option value="4">4 guests</option>
+                    <option value="5">5 guests</option>
+                    <option value="6">6 guests</option>
+                  </select>
+                  <p class="field-error" id="party-size-error" role="alert"></p>
+                </div>
+              </div>
+
+              <fieldset class="seating-fieldset">
+                <legend class="seating-legend">Seating preference</legend>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="seating" value="Dining Room" checked>
+                    <span>Dining Room</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="seating" value="Window Table">
+                    <span>Window Table</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="seating" value="Patio">
+                    <span>Patio</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="booking-notes">Dietary notes or occasion <span class="optional-label">(optional)</span></label>
+                <textarea
+                  id="booking-notes"
+                  name="bookingNotes"
+                  rows="3"
+                  placeholder="Allergies, anniversary, high chair, etc."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Request Reservation &rarr;</button>
+            </fieldset>
+          </form>
+
+          <div id="booking-confirmation" class="booking-confirmation" role="status" aria-live="polite" tabindex="-1" hidden>
+            <h3>Reservation Request Received</h3>
+            <p id="confirmation-summary"></p>
+            <dl class="confirmation-details" id="confirmation-details"></dl>
+            <p class="confirmation-note">
+              A confirmation email would be sent in a live deployment. We look forward to welcoming you.
+            </p>
+            <button type="button" id="reset-booking" class="btn btn-secondary">Make Another Request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reviews-section" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="reviews-header">
+          <p class="section-eyebrow">What Our Guests Say</p>
+          <h2 id="reviews-heading">Memories served nightly</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">
+              &ldquo;The charred sourdough and pan-seared sea bass were unforgettable.
+              Calm service, warm light, and never rushed.&rdquo;
+            </p>
+            <footer class="review-meta">
+              <strong class="review-author">Maya Patel</strong>
+              <span>Friday Dinner</span>
+            </footer>
           </article>
 
-          <article class="menu-item">
-            <h3>Roasted Autumn Vegetable Tart</h3>
-            <p>
-              Crisp savory pastry topped with herbed ricotta, roasted root
-              vegetables, and a light drizzle of thyme oil.
+          <article class="review-card">
+            <p class="review-quote">
+              &ldquo;Our favorite table in Portland. Simple ingredients cooked over
+              oak fire with real attention to detail.&rdquo;
             </p>
-            <p class="menu-price">$18.00</p>
+            <footer class="review-meta">
+              <strong class="review-author">David Chen</strong>
+              <span>Window Table</span>
+            </footer>
           </article>
 
-          <article class="menu-item">
-            <h3>Pan-Seared Sea Bass</h3>
-            <p>
-              Line-caught fillet served with warm fingerling potatoes, charred
-              greens, and a lemon-caper sauce.
+          <article class="review-card">
+            <p class="review-quote">
+              &ldquo;Came for an anniversary supper and stayed past dessert. The
+              vegetable tart and apple galette felt genuinely homemade.&rdquo;
             </p>
-            <p class="menu-price">$26.00</p>
+            <footer class="review-meta">
+              <strong class="review-author">Hannah Brooks</strong>
+              <span>Weekend Supper</span>
+            </footer>
           </article>
         </div>
       </div>
     </section>
 
     <section id="contact" class="section" aria-labelledby="contact-heading">
-      <div class="container narrow">
-        <h2 id="contact-heading">Contact</h2>
-        <p class="section-intro">
-          Visit us in the harbor district or reach out using the placeholder
-          details below.
-        </p>
+      <div class="container contact-grid">
+        <div>
+          <p class="section-eyebrow">Visit Us</p>
+          <h2 id="contact-heading">Contact &amp; Location</h2>
+          <p class="section-intro">
+            Two blocks from the waterfront in Portland&rsquo;s historic harbor district.
+          </p>
 
-        <address class="contact-details">
-          <p>
-            <strong>Harbor &amp; Hearth</strong><br>
-            245 Pier Avenue<br>
-            Portland, ME 04101
-          </p>
-          <p>
-            Phone: <a href="tel:+12075550148">(207) 555-0148</a><br>
-            Email: <a href="mailto:hello@harborandhearth.example">hello@harborandhearth.example</a>
-          </p>
-          <p>
-            Hours: Tuesday – Sunday, 5:00 PM – 10:00 PM
-          </p>
-        </address>
+          <address class="contact-details">
+            <p>
+              <strong>Harbor &amp; Hearth</strong><br>
+              245 Pier Avenue<br>
+              Portland, ME 04101
+            </p>
+            <p>
+              Phone: <a href="tel:+12075550148">(207) 555-0148</a><br>
+              Email: <a href="mailto:hello@harborandhearth.example">hello@harborandhearth.example</a>
+            </p>
+          </address>
+        </div>
+
+        <dl class="facts-list contact-hours">
+          <div class="fact-item">
+            <dt>Tuesday &ndash; Thursday</dt>
+            <dd>5:00 PM &ndash; 9:30 PM</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Friday &ndash; Sunday</dt>
+            <dd>5:00 PM &ndash; 10:00 PM</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Monday</dt>
+            <dd>Closed</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Parking</dt>
+            <dd>Metered street parking on Pier Avenue and a public lot on Wharf Street.</dd>
+          </div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-brand">Harbor &amp; Hearth</p>
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="#top" class="brand footer-brand">
+          <img src="assets/images/logo-mark.svg" alt="" width="34" height="26" class="brand-mark">
+          <span class="brand-text">
+            <span class="brand-name">Harbor &amp; Hearth</span>
+            <span class="brand-sub">Coastal Kitchen</span>
+          </span>
+        </a>
+        <p class="footer-tagline">Seasonal food, warm company, and unhurried evenings by the harbor.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h2 class="footer-heading">Quick Links</h2>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Opening Hours</h2>
+        <p class="footer-text">Tue &ndash; Thu: 5:00 PM &ndash; 9:30 PM</p>
+        <p class="footer-text">Fri &ndash; Sun: 5:00 PM &ndash; 10:00 PM</p>
+        <p class="footer-text">Monday: Closed</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Contact</h2>
+        <p class="footer-text">245 Pier Avenue, Portland, ME</p>
+        <p class="footer-text"><a href="tel:+12075550148">(207) 555-0148</a></p>
+        <p class="footer-text"><a href="mailto:hello@harborandhearth.example">hello@harborandhearth.example</a></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
       <p class="footer-copy">
-        &copy; <span id="current-year">2026</span> Harbor &amp; Hearth. All rights reserved.
+        &copy; <span id="current-year">2027</span> Harbor &amp; Hearth. All rights reserved.
       </p>
+      <a href="#top" class="footer-top-link">Back to top &uarr;</a>
     </div>
   </footer>
 </body>

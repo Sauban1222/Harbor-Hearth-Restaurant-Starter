@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Harbor &amp; Hearth emblem">
+  <rect width="64" height="64" rx="16" fill="#11241E"/>
+  <path d="M32 13c4.6 6.8 6.4 13.8 5.2 21.4C35.8 39 33.7 42.5 32 45c-1.7-2.5-3.8-6-5.2-10.6C25.6 26.8 27.4 19.8 32 13Z" fill="#D2A96C"/>
+  <path d="M16 27c6.5 1.8 11.4 5.5 14.5 11.8 1.2 2.4 1.6 4.7 1.5 6.4-2.6-.2-5.4-1.3-8.1-3.3C19.6 38.7 16.9 33.4 16 27Z" fill="#D2A96C" opacity="0.9"/>
+  <path d="M48 27c-6.5 1.8-11.4 5.5-14.5 11.8-1.2 2.4-1.6 4.7-1.5 6.4 2.6-.2 5.4-1.3 8.1-3.3C44.4 38.7 47.1 33.4 48 27Z" fill="#D2A96C" opacity="0.9"/>
+  <line x1="20" y1="50" x2="44" y2="50" stroke="#D2A96C" stroke-width="2" stroke-linecap="round"/>
+</svg>
